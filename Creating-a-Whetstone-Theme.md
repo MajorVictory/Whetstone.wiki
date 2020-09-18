@@ -45,17 +45,61 @@ Hooks.once('WhetstoneReady', () => {
 ```
 
 
-## Core Styles
+## Core Styles: `styles`
+Core styles are always loaded first and have no requirements other than having the whole style be enabled.
 
-## Substyles
+This should be a simple array with a list of stylesheets to load:
+```js
+styles: ['modules/Whetstone/styles/OceanBlues.css'],
+```
 
-## Variables
+## Substyles: `substyles`
+Substyles can be enabled automatically or manually. All substyles can be manually enabled or disabled by the user at any time.
+
+* Automatic substyles rely only on `system` and `version` keys being specified and can still be disabled by the user.
+* Manual substyles *must* leave `system` and `version` empty and rely on the user to enable/disable them.
+
+### Automatic Substyles
+This substyle will only load if the current system is `dnd5e` and its version is `0.96` or above:
+```js
+substyles: {
+	'OceanBlues-Hotbar-dnd5e': {
+		name: 'OceanBlues-Hotbar-dnd5e',
+		title: 'OCEANBLUES.SubstyleHotbar',
+		hint: 'OCEANBLUES.SubstyleHotbarHint',
+		active: true,
+		system: 'dnd5e',
+		version: '0.96',
+		styles: [
+			'modules/Whetstone/styles/OceanBlues-Hotbar-dnd5e.css'
+		]
+	}
+}
+```
+
+### Manual Substyles
+This substyle is disabled by default and can be turned on by the user. It will never automatically load.
+```js
+substyles: {
+	'OceanBlues-SceneButtonsSmaller': {
+		name: 'OceanBlues-SceneButtonsSmaller',
+		title: 'OCEANBLUES.SubstyleSceneButtonsSmaller',
+		hint: 'OCEANBLUES.SubstyleSceneButtonsSmallerHint',
+		active: false,
+		styles: [
+			'modules/Whetstone/styles/OceanBlues-SceneButtonsSmaller.css'
+		]
+	}
+}
+```
+
+## Variables: `variables`
 
 ### Variable type: 'color'
 
 ### Variable type: 'shades'
 
-### Presets
+### Presets: `presets`
 
 ## Dialog
 
