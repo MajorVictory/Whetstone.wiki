@@ -46,7 +46,7 @@ Hooks.once('WhetstoneReady', () => {
 
 
 ## Core Styles: `styles`
-Core styles are always loaded first and have no requirements other than having the whole style be enabled.
+Core styles are always loaded first and have no requirements other than having the whole theme be enabled.
 
 This should be a simple array with a list of stylesheets to load:
 ```js
