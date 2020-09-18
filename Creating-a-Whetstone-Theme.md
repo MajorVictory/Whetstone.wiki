@@ -120,7 +120,7 @@ variables: [{
 }]
 ```
 produces:
-[](images/variables-basic-color.png)
+[](https://github.com/MajorVictory/Whetstone/wiki/images/variables-basic-color.png)
 
 ### Variable type: `'shades'`
 This type will produce extra variants of the color selected and will write multiple variables.
