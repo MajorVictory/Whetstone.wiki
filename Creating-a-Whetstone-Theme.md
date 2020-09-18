@@ -53,7 +53,7 @@ This should be a simple array with a list of stylesheets to load:
 styles: ['modules/Whetstone/styles/OceanBlues.css'],
 ```
 
-## Substyles: `substyles`
+## 🥞 Substyles: `substyles`
 Substyles can be enabled automatically or manually. All substyles can be manually enabled or disabled by the user at any time.
 
 * Automatic substyles rely only on `system` and `version` keys being specified and can still be disabled by the user.
