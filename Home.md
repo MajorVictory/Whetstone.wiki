@@ -1,7 +1,6 @@
 # ![Whetstone Logo](https://raw.githubusercontent.com/MajorVictory/Whetstone/master/images/Whetstone-thumb.png) Whetstone
 And how you can polish your UI to a fine sheen.
 
-* How Things Work
-* Basic Themes
-* Themes for Other Modules
-* UI Overhauls
+* [How Things Work - Overview](https://github.com/MajorVictory/Whetstone/wiki/How-Things-Work)
+* [How to Create a Whetstone Theme](https://github.com/MajorVictory/Whetstone/wiki/Creating-a-Whetstone-Theme)
+
