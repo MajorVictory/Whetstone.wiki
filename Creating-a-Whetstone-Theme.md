@@ -76,6 +76,9 @@ substyles: {
 	}
 }
 ```
+If the `version` key is removed, the substyle will load on *any* version of the system.
+
+You *must* at minimum specify the `system` key or the substyle will not load automatically.
 
 ### Manual Substyles
 This substyle is disabled by default and can be turned on by the user. It will never automatically load.
@@ -94,12 +97,73 @@ substyles: {
 ```
 
 ## Variables: `variables`
+You can specify CSS variables that can be configured by the user. The options here reflect the options you can use in the default [ClientSettings](https://foundryvtt.com/api/ClientSettings.html) api provided by Foundry with a few key differences.
 
-### Variable type: 'color'
+* The `name` key *must* match exactly the name of the CSS variable to be overwritten.
+* [Optional] Use the `title` key to provide a UI display name.
+* You haves access to two new control types: `'color'` and `'shades'`
+* [Optional] Select type entries can use the `presets` key to specify the name of a list of key/value pairs. (defined in the `presets` key below)
 
-### Variable type: 'shades'
+### Variable type: `'color'`
+The simplest type of variable is a CSS color.
+```js
+variables: [{
+	name: '--OceanBlues-bg-color',
+	title: 'Background Color',
+	hint: 'Used in sheet headers, tinges the background.',
+	default: '#3d5a80', type: 'color', presets: 'palette'
+}, {
+	name: '--OceanBlues-text-light-color',
+	title: 'Text Color - Light',
+	hint: 'Used for text on dark background.',
+	default: '#98c1d9', type: 'color', presets: 'palette'
+}]
+```
+produces:
+[](images/variables-basic-color.png)
+
+### Variable type: `'shades'`
+This type will produce extra variants of the color selected and will write multiple variables.
+```js
+variables: [{
+	name: '--OceanBlues-bg-color',
+	title: 'Background Color',
+	hint: 'Used in sheet headers, tinges the background.',
+	default: '#3d5a80', type: 'shades', presets: 'palette'
+}]
+```
+Using this control type will write the following variables:
+```css
+--OceanBlues-bg-color // the original color selected
+--OceanBlues-bg-color-quarter // 25% transparent
+--OceanBlues-bg-color-half //50% transparent
+--OceanBlues-bg-color-threequarter //75% transparent
+--OceanBlues-bg-color-shadow // set to 25% luminance
+--OceanBlues-bg-color-dark // set to 25% luminance, 50% transparent
+--OceanBlues-bg-color-light // set to 100% saturation, 50% luminance
+--OceanBlues-bg-color-darker // -10% luminance
+--OceanBlues-bg-color-lighter // +10% luminance
+```
 
 ### Presets: `presets`
+Presets for the `'color'` and `'shades'` can be specified here. 
+Presets can only be used on control types use the `'choices'` key.
+Each key is the name of the preset and each value should be an object containing key/values pairs of values and names respectively.
+```js
+presets: {
+	palette: {
+		'#3d5a80': 'Bdazzled Blue',
+		'#98c1d9': 'Pale Cerulean',
+		'#102632': 'Charcoal',
+		'#72b9d5': 'Dark Sky Blue',
+		'#b0c2bd': 'Opal',
+		'#e0fbfc': 'Light Cyan',
+		'#ee6c4d': 'Burnt Sienna',
+		'#293241': 'Gunmetal'
+	}
+}
+```
+
 
 ## Dialog
 
