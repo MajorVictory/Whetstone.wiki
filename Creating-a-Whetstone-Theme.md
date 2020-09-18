@@ -210,3 +210,137 @@ game.Whetstone.settings.registerMenu('OceanBlues', 'OceanBlues', {
 	restricted: false
 });
 ```
+
+# Putting it all Together
+Using all the information above, an example theme is provided with Whetstone.
+This is how that theme is defined:
+```js
+Hooks.once('WhetstoneReady', () => {
+
+	game.Whetstone.themes.register('Whetstone', {
+		id: 'OceanBlues',
+		name: 'OceanBlues',
+		title: 'Ocean Blues',
+		description: 'An example Style for Whetstone with variable colors',
+		version: '1.0.0',
+		authors: [
+			{ 
+				name: 'MajorVictory',
+				contact: 'https://github.com/MajorVictory',
+				url: 'https://github.com/MajorVictory'
+			}
+		],
+		styles: ['modules/Whetstone/styles/OceanBlues.css'],
+		substyles: {
+			'OceanBlues-Hotbar-dnd5e': {
+				name: 'OceanBlues-Hotbar-dnd5e',
+				title: 'OCEANBLUES.SubstyleHotbar',
+				hint: 'OCEANBLUES.SubstyleHotbarHint',
+				active: true,
+				styles: [
+					'modules/Whetstone/styles/OceanBlues-Hotbar-dnd5e.css'
+				]
+			},
+            'OceanBlues-Toolbar': {
+                name: 'OceanBlues-Toolbar',
+                title: 'OCEANBLUES.SubstyleToolbar',
+                hint: 'OCEANBLUES.SubstyleToolbarHint',
+                active: true,
+                styles: [
+                    'modules/Whetstone/styles/OceanBlues-Toolbar.css'
+                ]
+            },
+            'OceanBlues-SceneButtons': {
+                name: 'OceanBlues-SceneButtons',
+                title: 'OCEANBLUES.SubstyleSceneButtons',
+                hint: 'OCEANBLUES.SubstyleSceneButtonsHint',
+                active: true,
+                styles: [
+                    'modules/Whetstone/styles/OceanBlues-SceneButtons.css'
+                ]
+            },
+			'OceanBlues-SceneButtonsSmaller': {
+				name: 'OceanBlues-SceneButtonsSmaller',
+				title: 'OCEANBLUES.SubstyleSceneButtonsSmaller',
+				hint: 'OCEANBLUES.SubstyleSceneButtonsSmallerHint',
+				active: false,
+				styles: [
+					'modules/Whetstone/styles/OceanBlues-SceneButtonsSmaller.css'
+				]
+			}
+        },
+		variables: [
+			{
+				name: '--OceanBlues-bg-color',
+				title: 'Background Color',
+				hint: 'Used in sheet headers, tinges the background.',
+				default: '#3d5a80', type: 'color', presets: 'palette'
+			}, {
+				name: '--OceanBlues-text-light-color',
+				title: 'Text Color - Light',
+				hint: 'Used for text on dark background.',
+				default: '#98c1d9', type: 'color', presets: 'palette'
+			}, {
+				name: '--OceanBlues-text-dark-color',
+				title: 'Text Color - Dark',
+				hint: 'Used for text on light backgrounds.',
+				default: '#102632', type: 'color', presets: 'palette'
+			}, {
+				name: '--OceanBlues-text-highlight-color',
+				title: 'Text Highlight Color',
+				hint: '',
+				default: '#72b9d5', type: 'color', presets: 'palette'
+			}, {
+				name: '--OceanBlues-text-selection-color',
+				title: 'Text Selection Color',
+				hint: '',
+				default: '#b0c2bd', type: 'color', presets: 'palette'
+			}, {
+				name: '--OceanBlues-fg-color',
+				title: 'Foreground Color',
+				hint: 'Used for textboxes and input fields',
+				default: '#e0fbfc', type: 'color', presets: 'palette'
+			}, {
+				name: '--OceanBlues-highlight-color',
+				title: 'Highlight Color',
+				hint: 'Used for highlighter colro when hovering over hyperlinks or interface elements.',
+				default: '#ee6c4d', type: 'color', presets: 'palette'
+			}, {
+				name: '--OceanBlues-border-color',
+				title: 'Border Color',
+				hint: '',
+				default: '#293241', type: 'color', presets: 'palette'
+			}
+		],
+ 
+		presets: {
+			palette: {
+				'#3d5a80': 'Bdazzled Blue',
+				'#98c1d9': 'Pale Cerulean',
+				'#102632': 'Charcoal',
+				'#72b9d5': 'Dark Sky Blue',
+				'#b0c2bd': 'Opal',
+				'#e0fbfc': 'Light Cyan',
+				'#ee6c4d': 'Burnt Sienna',
+				'#293241': 'Gunmetal'
+			}
+		},
+		dialog: '',
+		config: '',
+		img: 'modules/Whetstone/images/Whetstone-thumb.png',
+		preview: 'modules/Whetstone/images/OceanBlues-preview.png',
+		dependencies: {},
+		systems: { 'core': '0.6.6' },
+		compatible: {},
+		conflicts: {}
+	});
+
+	game.Whetstone.settings.registerMenu('OceanBlues', 'OceanBlues', {
+		name: game.i18n.localize('WHETSTONE.Config'),
+		label: game.i18n.localize('WHETSTONE.ConfigTitle'),
+		hint: game.i18n.localize('WHETSTONE.ConfigHint'),
+		icon: 'fas fa-paint-brush',
+		restricted: false
+	});
+});
+```
