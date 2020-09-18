@@ -1,6 +1,6 @@
-# Creating a Whetstone Theme
+# 🚧 Creating a Whetstone Theme 🚧
 
-## Registering
+## 🌭 Registering
 I did what I could to make registering a theme a painless and non-intrusive process so that module authors can add support without breaking their own modules.
 To register a theme, you only need to listen for the `WhetstoneReady` hook. You can then use the API Whetstone provides to register your theme via `game.Whetstone.themes.register(<ModuleID>, <ThemeData>)`
 
@@ -45,7 +45,7 @@ Hooks.once('WhetstoneReady', () => {
 ```
 
 
-## Core Styles: `styles`
+## 🥧 Core Styles: `styles`
 Core styles are always loaded first and have no requirements other than having the whole theme be enabled.
 
 This should be a simple array with a list of stylesheets to load:
@@ -59,7 +59,7 @@ Substyles can be enabled automatically or manually. All substyles can be manuall
 * Automatic substyles rely only on `system` and `version` keys being specified and can still be disabled by the user.
 * Manual substyles *must* leave `system` and `version` empty and rely on the user to enable/disable them.
 
-### Automatic Substyles
+### 🍪 Automatic Substyles
 This substyle will only load if the current system is `dnd5e` and its version is `0.96` or above:
 ```js
 substyles: {
@@ -80,7 +80,7 @@ If the `version` key is removed, the substyle will load on *any* version of the 
 
 You *must* at minimum specify the `system` key or the substyle will not load automatically.
 
-### Manual Substyles
+### 🥃 Manual Substyles
 This substyle is disabled by default and can be turned on by the user. It will never automatically load.
 ```js
 substyles: {
@@ -96,7 +96,7 @@ substyles: {
 }
 ```
 
-## Variables: `variables`
+## 🥦 Variables: `variables`
 You can specify CSS variables that can be configured by the user. The options here reflect the options you can use in the default [ClientSettings](https://foundryvtt.com/api/ClientSettings.html) api provided by Foundry with a few key differences.
 
 * The `name` key *must* match exactly the name of the CSS variable to be overwritten.
@@ -104,7 +104,7 @@ You can specify CSS variables that can be configured by the user. The options he
 * You haves access to two new control types: `'color'` and `'shades'`
 * [Optional] Select type entries can use the `presets` key to specify the name of a list of key/value pairs. (defined in the `presets` key below)
 
-### Variable type: `'color'`
+### 🍇 Variable type: `'color'`
 The simplest type of variable is a CSS color.
 ```js
 variables: [{
@@ -122,7 +122,7 @@ variables: [{
 produces:
 [](images/variables-basic-color.png)
 
-### Variable type: `'shades'`
+### 🍓 Variable type: `'shades'`
 This type will produce extra variants of the color selected and will write multiple variables.
 ```js
 variables: [{
@@ -145,7 +145,7 @@ Using this control type will write the following variables:
 --OceanBlues-bg-color-lighter /* +10% luminance */
 ```
 
-### Presets: `presets`
+### 🥐 Presets: `presets`
 Presets for the `'color'` and `'shades'` can be specified here. 
 Presets can only be used on control types use the `'choices'` key.
 Each key is the name of the preset and each value should be an object containing key/values pairs of values and names respectively.
@@ -164,7 +164,7 @@ presets: {
 }
 ```
 
-## Dependency and Compatibility
+## 🍗 Dependency and Compatibility
 You can use the following keys to indicate to the user what types of systems your theme is designed for.
 These *are not* enforced and only show tags in the theme browser dialogue.
 * `'systems'`
@@ -196,7 +196,7 @@ conflicts: {
 ```
 
 
-## Dialog
+## 🎂 Dialog
 The last step is to tell Whetstone that you want to use the default config dialogue.
 
 This is similar to the [ClientSettings -> registerMenu](https://foundryvtt.com/api/ClientSettings.html#registerMenu) method except that you register under `game.Whetstone.settings.registerMenu`
@@ -211,7 +211,7 @@ game.Whetstone.settings.registerMenu('OceanBlues', 'OceanBlues', {
 });
 ```
 
-# Putting it all Together
+# 🍕 Putting it all Together
 Using all the information above, an example theme is provided with Whetstone.
 This is how that theme is defined:
 ```js
