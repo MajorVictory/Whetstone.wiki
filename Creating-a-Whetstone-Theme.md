@@ -134,15 +134,15 @@ variables: [{
 ```
 Using this control type will write the following variables:
 ```css
---OceanBlues-bg-color // the original color selected
---OceanBlues-bg-color-quarter // 25% transparent
---OceanBlues-bg-color-half //50% transparent
---OceanBlues-bg-color-threequarter //75% transparent
---OceanBlues-bg-color-shadow // set to 25% luminance
---OceanBlues-bg-color-dark // set to 25% luminance, 50% transparent
---OceanBlues-bg-color-light // set to 100% saturation, 50% luminance
---OceanBlues-bg-color-darker // -10% luminance
---OceanBlues-bg-color-lighter // +10% luminance
+--OceanBlues-bg-color /* the original color selected */
+--OceanBlues-bg-color-quarter /* 25% transparent */
+--OceanBlues-bg-color-half /* 50% transparent */
+--OceanBlues-bg-color-threequarter /* 75% transparent */
+--OceanBlues-bg-color-shadow /* set to 25% luminance */
+--OceanBlues-bg-color-dark /* set to 25% luminance, 50% transparent */
+--OceanBlues-bg-color-light /* set to 100% saturation, 50% luminance */
+--OceanBlues-bg-color-darker /* -10% luminance */
+--OceanBlues-bg-color-lighter /* +10% luminance */
 ```
 
 ### Presets: `presets`
@@ -164,7 +164,49 @@ presets: {
 }
 ```
 
+## Dependency and Compatibility
+You can use the following keys to indicate to the user what types of systems your theme is designed for.
+These *are not* enforced and only show tags in the theme browser dialogue.
+* `'systems'`
+* `'dependencies'`
+* `'compatible'`
+* `'conflicts'`
+
+Each key is an object with key/value pairs of name and version respectively
+```js
+systems: {
+    'core': '0.6.6',
+    'dnd5e': '0.96',
+    'worldbuilding': '0.36',
+    'pf2e': '1.10.10.1973'
+},
+dependencies: {
+    'RetroUI-Core': ''
+},
+compatible: {
+    'alt5e': '1.3.4',
+    'tidy5e-sheet': '0.2.21',
+    'furnace':'',
+    'dice-calculator': ''
+},
+conflicts: {
+    'darksheet': '',
+    'dnd-ui': ''
+}
+```
+
 
 ## Dialog
+The last step is to tell Whetstone that you want to use the default config dialogue.
 
-## Dependency and Compatibility
+This is similar to the [ClientSettings -> registerMenu](https://foundryvtt.com/api/ClientSettings.html#registerMenu) method except that you register under `game.Whetstone.settings.registerMenu`
+
+```js
+game.Whetstone.settings.registerMenu('OceanBlues', 'OceanBlues', {
+	name: game.i18n.localize('WHETSTONE.Config'),
+	label: game.i18n.localize('WHETSTONE.ConfigTitle'),
+	hint: game.i18n.localize('WHETSTONE.ConfigHint'),
+	icon: 'fas fa-paint-brush',
+	restricted: false
+});
+```
