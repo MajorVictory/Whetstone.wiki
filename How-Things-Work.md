@@ -6,7 +6,7 @@ Whetstone themes work because of CSS's specificity rules. Your theme files are l
 Whetstone does this by manually removing and re-adding style declarations for every registered theme.
 The following order is used for all stylesheets:
 1. Styles listed in `module.json` in the `styles` entry in the order they are defined.
-2. Styles listed in the `styles` entry when registering in the order the are defined.
+2. Styles listed in the `styles` entry when registering in the order they are defined.
 3. Applicable styles listed in the `substyles` entry when registering in the order they are defined.
 
 ## 🏐 CSS Variables
