@@ -45,7 +45,7 @@ Hooks.on('onThemeDeactivate', (themeData) => {
 });
 ```
 
-## 💳 update<ThemeID>
+## 💳 update\<ThemeID\>
 This hook is called just after a setting has been updated for the given theme.
 
 ```js
