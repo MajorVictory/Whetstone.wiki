@@ -24,4 +24,4 @@
 * [💸 WhetstoneReady](https://github.com/MajorVictory/Whetstone/wiki/Hooks#-whetstoneready)
 * [💎 onThemeActivate](https://github.com/MajorVictory/Whetstone/wiki/Hooks#-onthemeactivate)
 * [💰 onThemeDeactivate](https://github.com/MajorVictory/Whetstone/wiki/Hooks#-onthemedeactivate)
-* [💳 update\<ThemeID\>](https://github.com/MajorVictory/Whetstone/wiki/Hooks#-update)
+* [💳 update\<ThemeID\>](https://github.com/MajorVictory/Whetstone/wiki/Hooks#-updatethemeid)
