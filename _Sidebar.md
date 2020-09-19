@@ -1,4 +1,6 @@
 [🎨 List of Themes](https://github.com/MajorVictory/Whetstone/wiki/List-of-Themes#-list-of-whetstone-themes-)
+* [🖌️ Themes](https://github.com/MajorVictory/Whetstone/wiki/List-of-Themes#%EF%B8%8F-themes)
+* [🖋️ Modules with Support](https://github.com/MajorVictory/Whetstone/wiki/List-of-Themes#%EF%B8%8F-modules-with-support)
 
 [🎨 How Things Work](https://github.com/MajorVictory/Whetstone/wiki/How-Things-Work)
 * [⚽️ Specificity](https://github.com/MajorVictory/Whetstone/wiki/How-Things-Work#%EF%B8%8F-specificity)
