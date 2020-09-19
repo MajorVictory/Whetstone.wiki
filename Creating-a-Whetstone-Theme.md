@@ -19,7 +19,7 @@ Hooks.once('WhetstoneReady', () => {
 		preview: 'modules/Whetstone/images/OceanBlues-preview.png',
 		authors: [{ 
 			name: 'MajorVictory',
-			contact: 'https://github.com/MajorVictory',
+			contact: 'Github',
 			url: 'https://github.com/MajorVictory'
 		}],
 		styles: [],
@@ -226,7 +226,7 @@ Hooks.once('WhetstoneReady', () => {
 		authors: [
 			{ 
 				name: 'MajorVictory',
-				contact: 'https://github.com/MajorVictory',
+				contact: 'Github',
 				url: 'https://github.com/MajorVictory'
 			}
 		],
