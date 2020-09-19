@@ -1,0 +1,65 @@
+# 📡 Hooks 📡
+Hooooooooks
+
+## 💸 WhetstoneReady
+This hook is used to signal that whetstone is fully loaded and ready for your to register themes.
+This hook is fired *after* Foundry's 'ready' hook.
+
+```js
+Hooks.once("WhetstoneReady", () => {
+
+	// register themes
+	game.Whetstone.themes.register(...);
+
+	//register menus
+	game.Whetstone.settings.registerMenu(...);
+}
+```
+
+
+## 💎 onThemeActivate
+This hook is called just before a theme is activated. You can return Boolean false to cancel.
+
+```js
+/**
+ * @param  {WhetstoneTheme} themeData          The theme being activated
+ * @return {Boolean}                   Return false to prevent
+ */
+Hooks.on('onThemeActivate', (themeData) => {
+	return true;
+});
+```
+
+## 💰 onThemeDeactivate
+This hook is called just before a theme is deactivated. You can return Boolean false to cancel.
+
+**NOTE:** When a theme is activated, Whetstone first deactivates *all* themes for a fresh slate meaning this hook is called many times when themes change.
+
+```js
+/**
+ * @param  {WhetstoneTheme} themeData          The theme being activated
+ * @return {Boolean}                   Return false to prevent
+ */
+Hooks.on('onThemeDeactivate', (themeData) => {
+	return true;
+});
+```
+
+## 💳 update<ThemeID>
+This hook is called just after a setting has been updated for the given theme.
+
+```js
+/**
+ * @param  {Object} settingData          The settings object being updated
+ * @param  {Object} newValue          New™! The value's new value
+ * @param  {Object} currentValue          The current stinky value
+ */
+Hooks.on('updateOceanBlues', (settingData, newValue, currentValue) => {
+	// do things
+});
+
+// casing must match theme's id ('myTheme', 'CharliesChocolateFaCtOrY', etc..)
+Hooks.on('updatemytheme', (settingData, newValue, currentValue) => {
+	// do things
+});
+```
