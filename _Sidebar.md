@@ -1,4 +1,4 @@
-[🎨 List of Whetstone Themes](https://github.com/MajorVictory/Whetstone/wiki/List-of-Themes#-list-of-whetstone-themes-)
+[🎨 List of Themes](https://github.com/MajorVictory/Whetstone/wiki/List-of-Themes#-list-of-whetstone-themes-)
 
 [🎨 How Things Work](https://github.com/MajorVictory/Whetstone/wiki/How-Things-Work)
 * [⚽️ Specificity](https://github.com/MajorVictory/Whetstone/wiki/How-Things-Work#%EF%B8%8F-specificity)
