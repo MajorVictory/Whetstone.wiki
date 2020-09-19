@@ -147,7 +147,7 @@ Using this control type will write the following variables:
 
 ### 🥐 Presets: `presets`
 Presets for the `'color'` and `'shades'` can be specified here. 
-Presets can only be used on control types use the `'choices'` key.
+Presets can only be used on control types that use the `'choices'` key.
 Each key is the name of the preset and each value should be an object containing key/values pairs of values and names respectively.
 ```js
 presets: {
