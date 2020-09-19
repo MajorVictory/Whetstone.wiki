@@ -2,7 +2,7 @@
 * [🖌️ Themes](https://github.com/MajorVictory/Whetstone/wiki/List-of-Themes#%EF%B8%8F-themes)
 * [🖋️ Modules with Support](https://github.com/MajorVictory/Whetstone/wiki/List-of-Themes#%EF%B8%8F-modules-with-support)
 
-[🎨 How Things Work](https://github.com/MajorVictory/Whetstone/wiki/How-Things-Work)
+[🚲 How Things Work](https://github.com/MajorVictory/Whetstone/wiki/How-Things-Work)
 * [⚽️ Specificity](https://github.com/MajorVictory/Whetstone/wiki/How-Things-Work#%EF%B8%8F-specificity)
 * [🏐 CSS Variables](https://github.com/MajorVictory/Whetstone/wiki/How-Things-Work#-css-variables)
 * [🎱 Substyles](https://github.com/MajorVictory/Whetstone/wiki/How-Things-Work#-substyles)
