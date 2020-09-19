@@ -1,0 +1,13 @@
+[🎨 How Things Work](https://github.com/MajorVictory/Whetstone/wiki/How-Things-Work)
+* [⚽️ Specificity](https://github.com/MajorVictory/Whetstone/wiki/How-Things-Work#%EF%B8%8F-specificity)
+* [🏐 CSS Variables](https://github.com/MajorVictory/Whetstone/wiki/How-Things-Work#-css-variables)
+* [🎱 Substyles](https://github.com/MajorVictory/Whetstone/wiki/How-Things-Work#-substyles)
+  * [🥎 System-specific Substyles](https://github.com/MajorVictory/Whetstone/wiki/How-Things-Work#-system-specific-substyles)
+  * [🏓 Non-specific Substyles](https://github.com/MajorVictory/Whetstone/wiki/How-Things-Work#-non-specific-substyles)
+
+[🚧 Creating a Whetstone Theme](https://github.com/MajorVictory/Whetstone/wiki/Creating-a-Whetstone-Theme#-creating-a-whetstone-theme-)
+* [](https://github.com/MajorVictory/Whetstone/wiki/Creating-a-Whetstone-Theme#-registering)
+* []()
+* []()
+* []()
+* []()
