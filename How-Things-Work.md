@@ -1,4 +1,4 @@
-# 🎨 How Things Work 🎨
+# 🚲 How Things Work 🚲
 
 ## ⚽️ Specificity
 Whetstone themes work because of CSS's specificity rules. Your theme files are loaded last in order to allow simpler overrides of existing styles and less need for using `!important` for every value.
