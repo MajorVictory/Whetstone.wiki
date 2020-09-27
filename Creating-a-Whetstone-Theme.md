@@ -26,6 +26,8 @@ Hooks.once('WhetstoneReady', () => {
 		substyles: {},
 		variables: [],
 		presets: {},
+		colorTheme: '',
+		colorThemes: [],
 		dialog: '',
 		config: '',
 		dependencies: {},
@@ -164,9 +166,40 @@ presets: {
 }
 ```
 
+### 🍖 Color Themes: `colorTheme` and `colorThemes`
+Color themes are preset values for an entire theme. You can specify values for any theme registered CSS variables, whether in your own style or in other styles (see note).
+
+![](https://raw.githubusercontent.com/wiki/MajorVictory/Whetstone/images/import-export.png)
+
+`colorTheme` specifies the id of the default color theme for this style.
+
+`colorThemes` is an array of objects containing an `id`, `name`, `presets` (optional), and `values` keys. The `values` key should be an object containing key:value pairs of variable names and values.
+
+**NOTE**: You can specify variables that do not exist in the current theme, but only those present will be assigned. This allows an exported color theme to have values for more than one theme.
+```js
+colorThemes: [{
+	id: 'oceanblues',
+	name: 'OCEANBLUES.ColorThemeDefault',
+	presets: 'oceanblues',
+	values: {
+		'--OceanBlues-bg-color': '#3e5c86e6',
+		'--OceanBlues-bg-window-blendmode': 'luminosity',
+		'--OceanBlues-bg-sheet-blendmode': 'color-burn',
+		'--OceanBlues-text-light-color': '#c6dceaff',
+		'--OceanBlues-text-dark-color': '#8dbbdcff',
+		'--OceanBlues-text-highlight-color': '#72b9d5ff',
+		'--OceanBlues-text-selection-color': '#9eb4d3ff',
+		'--OceanBlues-fg-color': '#0c5f76ff',
+		'--OceanBlues-highlight-color': '#ee6c4dff',
+		'--OceanBlues-border-color': '#293241ff'
+	}
+}]
+```
+
+
 ## 🍗 Dependency and Compatibility
 You can use the following keys to indicate to the user what types of systems your theme is designed for.
-These *are not* enforced and only show tags in the theme browser dialogue.
+**NOTE**: These *are not* enforced and only show tags in the theme browser dialogue.
 * `'systems'`
 * `'dependencies'`
 * `'compatible'`
@@ -201,6 +234,8 @@ The last step is to tell Whetstone that you want to use the default config dialo
 
 This is similar to the [ClientSettings -> registerMenu](https://foundryvtt.com/api/ClientSettings.html#registerMenu) method except that you register under `game.Whetstone.settings.registerMenu`
 
+Normally you must specify the `type` key and provide your own `FormApplication` extended class, but with Whetstone a default configuration dialog is provided that mirrors the capabilites of Foundry's module configuration dialog. Variables, Settings, and Substyles your theme registers can be configured from the provided dialog automatically. To use the Whetstone default config dialog simply omit the `type` tag or set it to an empty value (`''`).
+
 ```js
 game.Whetstone.settings.registerMenu('OceanBlues', 'OceanBlues', {
 	name: game.i18n.localize('WHETSTONE.Config'),
@@ -211,130 +246,317 @@ game.Whetstone.settings.registerMenu('OceanBlues', 'OceanBlues', {
 });
 ```
 
+![](https://raw.githubusercontent.com/wiki/MajorVictory/Whetstone/images/config-dialog.png)
+
+
 # 🍕 Putting it all Together
-Using all the information above, an example theme is provided with Whetstone.
+Using all the information above, an example theme called 'OceanBlues' is provided with Whetstone.
 This is how that theme is defined:
 ```js
 Hooks.once('WhetstoneReady', () => {
 
+	// register example theme: OceanBlues
 	game.Whetstone.themes.register('Whetstone', {
 		id: 'OceanBlues',
 		name: 'OceanBlues',
 		title: 'Ocean Blues',
 		description: 'An example Style for Whetstone with variable colors',
-		version: '1.0.0',
-		authors: [
-			{ 
-				name: 'MajorVictory',
-				contact: 'Github',
-				url: 'https://github.com/MajorVictory'
-			}
-		],
+		version: '1.1.0',
+		authors: [{
+			name: 'MajorVictory',
+			contact: 'Github',
+			url: 'https://github.com/MajorVictory'
+		}],
 		styles: ['modules/Whetstone/styles/OceanBlues.css'],
 		substyles: {
-			'OceanBlues-Hotbar-dnd5e': {
-				name: 'OceanBlues-Hotbar-dnd5e',
+			'OceanBlues-Hotbar': {
+				name: 'OceanBlues-Hotbar',
 				title: 'OCEANBLUES.SubstyleHotbar',
 				hint: 'OCEANBLUES.SubstyleHotbarHint',
 				active: true,
-				styles: [
-					'modules/Whetstone/styles/OceanBlues-Hotbar-dnd5e.css'
-				]
+				styles: ['modules/Whetstone/styles/OceanBlues-Hotbar.css']
 			},
-            'OceanBlues-Toolbar': {
-                name: 'OceanBlues-Toolbar',
-                title: 'OCEANBLUES.SubstyleToolbar',
-                hint: 'OCEANBLUES.SubstyleToolbarHint',
-                active: true,
-                styles: [
-                    'modules/Whetstone/styles/OceanBlues-Toolbar.css'
-                ]
-            },
-            'OceanBlues-SceneButtons': {
-                name: 'OceanBlues-SceneButtons',
-                title: 'OCEANBLUES.SubstyleSceneButtons',
-                hint: 'OCEANBLUES.SubstyleSceneButtonsHint',
-                active: true,
-                styles: [
-                    'modules/Whetstone/styles/OceanBlues-SceneButtons.css'
-                ]
-            },
+			'OceanBlues-Toolbar': {
+				name: 'OceanBlues-Toolbar',
+				title: 'OCEANBLUES.SubstyleToolbar',
+				hint: 'OCEANBLUES.SubstyleToolbarHint',
+				active: true,
+				styles: ['modules/Whetstone/styles/OceanBlues-Toolbar.css']
+			},
+			'OceanBlues-SceneButtons': {
+				name: 'OceanBlues-SceneButtons',
+				title: 'OCEANBLUES.SubstyleSceneButtons',
+				hint: 'OCEANBLUES.SubstyleSceneButtonsHint',
+				active: true,
+				styles: ['modules/Whetstone/styles/OceanBlues-SceneButtons.css']
+			},
+			'OceanBlues-Chat': {
+				name: 'OceanBlues-Chat',
+				title: 'OCEANBLUES.SubstyleChat',
+				hint: 'OCEANBLUES.SubstyleChatHint',
+				active: true,
+				styles: ['modules/Whetstone/styles/OceanBlues-Chat.css']
+			},
+			'OceanBlues-CompactSidebar': {
+				name: 'OceanBlues-CompactSidebar',
+				title: 'OCEANBLUES.SubstyleCompactSidebar',
+				hint: 'OCEANBLUES.SubstyleCompactSidebarHint',
+				active: false,
+				styles: ['modules/Whetstone/styles/OceanBlues-CompactSidebar.css']
+			},
 			'OceanBlues-SceneButtonsSmaller': {
 				name: 'OceanBlues-SceneButtonsSmaller',
 				title: 'OCEANBLUES.SubstyleSceneButtonsSmaller',
 				hint: 'OCEANBLUES.SubstyleSceneButtonsSmallerHint',
 				active: false,
-				styles: [
-					'modules/Whetstone/styles/OceanBlues-SceneButtonsSmaller.css'
-				]
+				styles: ['modules/Whetstone/styles/OceanBlues-SceneButtonsSmaller.css']
+			},
+			'OceanBlues-PF2e-CRBStyle': {
+				name: 'OceanBlues-PF2e-CRBStyle',
+				title: 'OCEANBLUES.SubstylePF2eCRBStyle',
+				hint: 'OCEANBLUES.SubstylePF2eCRBStyleHint',
+				system: 'pf2e',
+				active: true,
+				styles: ['modules/Whetstone/styles/OceanBlues-PF2e-CRBStyle.css']
+			},
+			'OceanBlues-PF2e-SheetColors': {
+				name: 'OceanBlues-PF2e-SheetColors',
+				title: 'OCEANBLUES.SubstylePF2eSheetColors',
+				hint: 'OCEANBLUES.SubstylePF2eSheetColorsHint',
+				system: 'pf2e',
+				active: true,
+				styles: ['modules/Whetstone/styles/OceanBlues-PF2e-SheetColors.css']
 			}
-        },
+		},
 		variables: [
 			{
 				name: '--OceanBlues-bg-color',
-				title: 'Background Color',
-				hint: 'Used in sheet headers, tinges the background.',
-				default: '#3d5a80', type: 'color', presets: 'palette'
-			}, {
+				title: 'OCEANBLUES.OceanBlues-bg-color',
+				hint: 'OCEANBLUES.OceanBlues-bg-colorHint',
+				default: '#3e5c86e6',
+				type: 'color',
+				presets: 'oceanblues'
+			},
+			{
+				name: '--OceanBlues-bg-window-blendmode',
+				title: 'OCEANBLUES.OceanBlues-bg-window-blendmode',
+				hint: 'OCEANBLUES.OceanBlues-bg-window-blendmodeHint',
+				default: 'luminosity',
+				type: String,
+				presets: 'blendmodes'
+			},
+			{
+				name: '--OceanBlues-bg-sheet-blendmode',
+				title: 'OCEANBLUES.OceanBlues-bg-sheet-blendmode',
+				hint: 'OCEANBLUES.OceanBlues-bg-sheet-blendmodeHint',
+				default: 'color-burn',
+				type: String,
+				presets: 'blendmodes'
+			},
+			{
 				name: '--OceanBlues-text-light-color',
-				title: 'Text Color - Light',
-				hint: 'Used for text on dark background.',
-				default: '#98c1d9', type: 'color', presets: 'palette'
-			}, {
+				title: 'OCEANBLUES.OceanBlues-text-light-color',
+				hint: 'OCEANBLUES.OceanBlues-text-light-colorHint',
+				default: '#c6dceaff',
+				type: 'color',
+				presets: 'oceanblues'
+			},
+			{
 				name: '--OceanBlues-text-dark-color',
-				title: 'Text Color - Dark',
-				hint: 'Used for text on light backgrounds.',
-				default: '#102632', type: 'color', presets: 'palette'
-			}, {
+				title: 'OCEANBLUES.OceanBlues-text-dark-color',
+				hint: 'OCEANBLUES.OceanBlues-text-dark-colorHint',
+				default: '#8dbbdcff',
+				type: 'color',
+				presets: 'oceanblues'
+			},
+			{
 				name: '--OceanBlues-text-highlight-color',
-				title: 'Text Highlight Color',
-				hint: '',
-				default: '#72b9d5', type: 'color', presets: 'palette'
-			}, {
+				title: 'OCEANBLUES.OceanBlues-text-highlight-color',
+				hint: 'OCEANBLUES.OceanBlues-text-highlight-colorHint',
+				default: '#72b9d5ff',
+				type: 'color',
+				presets: 'oceanblues'
+			},
+			{
 				name: '--OceanBlues-text-selection-color',
-				title: 'Text Selection Color',
-				hint: '',
-				default: '#b0c2bd', type: 'color', presets: 'palette'
-			}, {
+				title: 'OCEANBLUES.OceanBlues-text-selection-color',
+				hint: 'OCEANBLUES.OceanBlues-text-selection-colorHint',
+				default: '#9eb4d3ff',
+				type: 'color',
+				presets: 'oceanblues'
+			},
+			{
 				name: '--OceanBlues-fg-color',
-				title: 'Foreground Color',
-				hint: 'Used for textboxes and input fields',
-				default: '#e0fbfc', type: 'color', presets: 'palette'
-			}, {
+				title: 'OCEANBLUES.OceanBlues-fg-color',
+				hint: 'OCEANBLUES.OceanBlues-fg-colorHint',
+				default: '#0c5f76ff',
+				type: 'color',
+				presets: 'oceanblues'
+			},
+			{
 				name: '--OceanBlues-highlight-color',
-				title: 'Highlight Color',
-				hint: 'Used for highlighter colro when hovering over hyperlinks or interface elements.',
-				default: '#ee6c4d', type: 'color', presets: 'palette'
-			}, {
+				title: 'OCEANBLUES.OceanBlues-highlight-color',
+				hint: 'OCEANBLUES.OceanBlues-highlight-colorHint',
+				default: '#ee6c4dff',
+				type: 'color',
+				presets: 'oceanblues'
+			},
+			{
 				name: '--OceanBlues-border-color',
-				title: 'Border Color',
-				hint: '',
-				default: '#293241', type: 'color', presets: 'palette'
+				title: 'OCEANBLUES.OceanBlues-border-color',
+				hint: 'OCEANBLUES.OceanBlues-border-colorHint',
+				default: '#293241ff',
+				type: 'color',
+				presets: 'oceanblues'
 			}
 		],
- 
 		presets: {
-			palette: {
-				'#3d5a80': 'Bdazzled Blue',
-				'#98c1d9': 'Pale Cerulean',
-				'#102632': 'Charcoal',
-				'#72b9d5': 'Dark Sky Blue',
-				'#b0c2bd': 'Opal',
-				'#e0fbfc': 'Light Cyan',
-				'#ee6c4d': 'Burnt Sienna',
-				'#293241': 'Gunmetal'
+			oceanblues: {
+				'#3e5c86e6': 'East Bay',
+				'#c6dceaff': 'Periwinkle Gray',
+				'#8dbbdcff': 'Morning Glory',
+				'#72b9d5ff': 'Downy',
+				'#9eb4d3ff': 'Rock Blue',
+				'#0c5f76ff': 'Atoll',
+				'#ee6c4dff': 'Burnt Sienna',
+				'#293241ff': 'Ebony Clay'
+			},
+			earthygreen: {
+				'#769d6a80': 'Highland',
+				'#593d31ff': 'Millbrook',
+				'#293d21ff': 'Green Kelp',
+				'#e9eed2ff': 'Aths Special',
+				'#a26f35ff': 'Copper',
+				'#b7a077ff': 'Mongoose',
+				'#4a3713ff': 'Punga',
+				'#804000ff': 'Cinnamon'
+			},
+			hackerspace: {
+				'#032202ff': 'English Holly',
+				'#1caa29ff': 'Forest Green',
+				'#008000ff': 'Japanese Laurel',
+				'#2dff2dff': 'Harlequin',
+				'#47ff47ff': 'Screamin\' Green',
+				'#0f3d0180': 'Deep Fir',
+				'#00ca33ff': 'Green Pantone',
+				'#62ff62ff': 'Electric Green'
+			},
+			lavender_fields: {
+				'#b49dc880': 'Logan',
+				'#81273cff': 'Burnt Umber',
+				'#740104ff': 'Japanese Maple',
+				'#9b50abff': 'Wisteria',
+				'#fa3ffeff': 'Heliotrope',
+				'#b492c0ff': 'London Hue',
+				'#4d114dff': 'Loulou',
+				'#8f009bff': 'Purple'
+			},
+			blendmodes: {
+				'normal': 'Normal',
+				'multiply': 'Multiply',
+				'screen': 'Screen',
+				'overlay': 'Overlay',
+				'darken': 'Darken',
+				'lighten': 'Lighten',
+				'color-dodge': 'Color Dodge',
+				'color-burn': 'Color Burn',
+				'hard-light': 'Hard Light',
+				'soft-light': 'Soft Light',
+				'difference': 'Difference',
+				'exclusion': 'Exclusion',
+				'hue': 'Hue',
+				'saturation': 'Saturation',
+				'color': 'Color',
+				'luminosity': 'Luminosity',
+				'initial': 'Initial',
+				'inherit': 'Inherit',
+				'unset': 'Unset'
 			}
 		},
+		colorTheme: 'oceanblues',
+		colorThemes: [
+			{
+				id: 'oceanblues',
+				name: 'OCEANBLUES.ColorThemeDefault',
+				presets: 'oceanblues',
+				values: {
+					'--OceanBlues-bg-color': '#3e5c86e6',
+					'--OceanBlues-bg-window-blendmode': 'luminosity',
+					'--OceanBlues-bg-sheet-blendmode': 'color-burn',
+					'--OceanBlues-text-light-color': '#c6dceaff',
+					'--OceanBlues-text-dark-color': '#8dbbdcff',
+					'--OceanBlues-text-highlight-color': '#72b9d5ff',
+					'--OceanBlues-text-selection-color': '#9eb4d3ff',
+					'--OceanBlues-fg-color': '#0c5f76ff',
+					'--OceanBlues-highlight-color': '#ee6c4dff',
+					'--OceanBlues-border-color': '#293241ff'
+				}
+			},
+			{
+				id: 'earthygreen',
+				name: 'OCEANBLUES.ColorThemeGreen',
+				presets: 'earthygreen',
+				values: {
+					'--OceanBlues-bg-color': '#769d6a80',
+					'--OceanBlues-bg-window-blendmode': 'color-dodge',
+					'--OceanBlues-bg-sheet-blendmode': 'color-burn',
+					'--OceanBlues-text-light-color': '#593d31ff',
+					'--OceanBlues-text-dark-color': '#293d21ff',
+					'--OceanBlues-text-highlight-color': '#e9eed2ff',
+					'--OceanBlues-text-selection-color': '#a26f35ff',
+					'--OceanBlues-fg-color': '#b7a077ff',
+					'--OceanBlues-highlight-color': '#4a3713ff',
+					'--OceanBlues-border-color': '#804000ff'
+				}
+			},
+			{
+				id: 'hackerspace',
+				name: 'OCEANBLUES.ColorThemeHacker',
+				presets: 'hackerspace',
+				values: {
+					'--OceanBlues-bg-color': '#032202ff',
+					'--OceanBlues-bg-window-blendmode': 'darken',
+					'--OceanBlues-bg-sheet-blendmode': 'multiply',
+					'--OceanBlues-text-light-color': '#1caa29ff',
+					'--OceanBlues-text-dark-color': '#008000ff',
+					'--OceanBlues-text-highlight-color': '#2dff2dff',
+					'--OceanBlues-text-selection-color': '#47ff47ff',
+					'--OceanBlues-fg-color': '#0f3d0180',
+					'--OceanBlues-highlight-color': '#00ca33ff',
+					'--OceanBlues-border-color': '#62ff62ff'
+				}
+			},
+			{
+				id: 'lavender_fields',
+				name: 'OCEANBLUES.ColorThemePurple',
+				presets: 'lavender_fields',
+				values: {
+					'--OceanBlues-bg-color': '#b49dc880',
+					'--OceanBlues-bg-window-blendmode': 'lighten',
+					'--OceanBlues-bg-sheet-blendmode': 'color-burn',
+					'--OceanBlues-text-light-color': '#81273cff',
+					'--OceanBlues-text-dark-color': '#740104ff',
+					'--OceanBlues-text-highlight-color': '#9b50abff',
+					'--OceanBlues-text-selection-color': '#fa3ffeff',
+					'--OceanBlues-fg-color': '#b492c0ff',
+					'--OceanBlues-highlight-color': '#4d114dff',
+					'--OceanBlues-border-color': '#8f009bff'
+				}
+			}
+		],
 		dialog: '',
 		config: '',
 		img: 'modules/Whetstone/images/Whetstone-thumb.png',
-		preview: 'modules/Whetstone/images/OceanBlues-preview.png',
+		preview: 'modules/Whetstone/images/OceanBlues-preview.jpg',
 		dependencies: {},
-		systems: { 'core': '0.6.6' },
+		systems: {core: '0.6.6'},
 		compatible: {},
 		conflicts: {}
 	});
 
+	// Register that this theme has a menu.
+	// 'type' is left intentionally empty since
+	// WhetstoneThemeConfigDialog will be provided by Whetstone core
 	game.Whetstone.settings.registerMenu('OceanBlues', 'OceanBlues', {
 		name: game.i18n.localize('WHETSTONE.Config'),
 		label: game.i18n.localize('WHETSTONE.ConfigTitle'),
