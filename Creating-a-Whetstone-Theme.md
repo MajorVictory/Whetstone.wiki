@@ -111,14 +111,14 @@ The simplest type of variable is a CSS color.
 ```js
 variables: [{
 	name: '--OceanBlues-bg-color',
-	title: 'Background Color',
-	hint: 'Used in sheet headers, tinges the background.',
-	default: '#3d5a80', type: 'color', presets: 'palette'
+	title: 'OCEANBLUES.OceanBlues-bg-color', // localization entry
+	hint: 'OCEANBLUES.OceanBlues-bg-colorHint', // localization entry
+	default: '#3e5c86e6', type: 'color', presets: 'oceanblues'
 }, {
 	name: '--OceanBlues-text-light-color',
-	title: 'Text Color - Light',
-	hint: 'Used for text on dark background.',
-	default: '#98c1d9', type: 'color', presets: 'palette'
+	title: 'OCEANBLUES.OceanBlues-text-light-color',
+	hint: 'OCEANBLUES.OceanBlues-text-light-colorHint',
+	default: '#c6dceaff', type: 'color', presets: 'oceanblues'
 }]
 ```
 produces:
@@ -129,9 +129,9 @@ This type will produce extra variants of the color selected and will write multi
 ```js
 variables: [{
 	name: '--OceanBlues-bg-color',
-	title: 'Background Color',
-	hint: 'Used in sheet headers, tinges the background.',
-	default: '#3d5a80', type: 'shades', presets: 'palette'
+	title: 'OCEANBLUES.OceanBlues-bg-color', // localization entry
+	hint: 'OCEANBLUES.OceanBlues-bg-colorHint', // localization entry
+	default: '#3d5a80ff', type: 'shades', presets: 'oceanblues'
 }]
 ```
 Using this control type will write the following variables:
@@ -158,15 +158,15 @@ Presets can only be used on control types that use the `'choices'` key.
 Each key is the name of the preset and each value should be an object containing key/values pairs of values and names respectively.
 ```js
 presets: {
-	palette: {
-		'#3d5a80': 'Bdazzled Blue',
-		'#98c1d9': 'Pale Cerulean',
-		'#102632': 'Charcoal',
-		'#72b9d5': 'Dark Sky Blue',
-		'#b0c2bd': 'Opal',
-		'#e0fbfc': 'Light Cyan',
-		'#ee6c4d': 'Burnt Sienna',
-		'#293241': 'Gunmetal'
+	oceanblues: {
+		'#3e5c86e6': 'East Bay',
+		'#c6dceaff': 'Periwinkle Gray',
+		'#8dbbdcff': 'Morning Glory',
+		'#72b9d5ff': 'Downy',
+		'#9eb4d3ff': 'Rock Blue',
+		'#0c5f76ff': 'Atoll',
+		'#ee6c4dff': 'Burnt Sienna',
+		'#293241ff': 'Ebony Clay'
 	}
 }
 ```
@@ -182,6 +182,7 @@ Color themes are preset values for an entire theme. You can specify values for a
 
 **NOTE**: You can specify variables that do not exist in the current theme, but only those present will be assigned. This allows an exported color theme to have values for more than one theme.
 ```js
+colorTheme: 'oceanblues',
 colorThemes: [{
 	id: 'oceanblues',
 	name: 'OCEANBLUES.ColorThemeDefault',
@@ -255,7 +256,8 @@ game.Whetstone.settings.registerMenu('OceanBlues', 'OceanBlues', {
 
 
 # 🍕 Putting it all Together
-Using all the information above, an example theme called 'OceanBlues' is provided with Whetstone.
+Using all the information above, an example theme called 'OceanBlues' is provided with Whetstone. This theme isn't perfect but is designed to showcase some features of Whetstone out of the box.
+
 This is how that theme is defined:
 ```js
 Hooks.once('WhetstoneReady', () => {
@@ -415,6 +417,7 @@ Hooks.once('WhetstoneReady', () => {
 				presets: 'oceanblues'
 			}
 		],
+
 		presets: {
 			oceanblues: {
 				'#3e5c86e6': 'East Bay',
@@ -427,34 +430,34 @@ Hooks.once('WhetstoneReady', () => {
 				'#293241ff': 'Ebony Clay'
 			},
 			earthygreen: {
-				'#769d6a80': 'Highland',
-				'#593d31ff': 'Millbrook',
-				'#293d21ff': 'Green Kelp',
-				'#e9eed2ff': 'Aths Special',
+				'#55744bd2': 'Dingley',
+				'#ecf0bdff': 'Mint Julep',
+				'#d5bb99ff': 'Cameo',
+				'#9ed286ff': 'Feijoa',
 				'#a26f35ff': 'Copper',
-				'#b7a077ff': 'Mongoose',
-				'#4a3713ff': 'Punga',
-				'#804000ff': 'Cinnamon'
+				'#2f271aff': 'Zeus',
+				'#6b501dff': 'West Coast',
+				'#512800ff': 'Indian Tan'
 			},
 			hackerspace: {
 				'#032202ff': 'English Holly',
 				'#1caa29ff': 'Forest Green',
-				'#008000ff': 'Japanese Laurel',
+				'#00b700ff': 'Green',
 				'#2dff2dff': 'Harlequin',
-				'#47ff47ff': 'Screamin\' Green',
-				'#0f3d0180': 'Deep Fir',
-				'#00ca33ff': 'Green Pantone',
+				'#1d2bcfff': 'Persian Blue',
+				'#0f3d01ff': 'Deep Fir',
+				'#008020ff': 'Fun Green',
 				'#62ff62ff': 'Electric Green'
 			},
 			lavender_fields: {
-				'#b49dc880': 'Logan',
-				'#81273cff': 'Burnt Umber',
-				'#740104ff': 'Japanese Maple',
-				'#9b50abff': 'Wisteria',
-				'#fa3ffeff': 'Heliotrope',
-				'#b492c0ff': 'London Hue',
-				'#4d114dff': 'Loulou',
-				'#8f009bff': 'Purple'
+				'#412e5280': 'Martinique',
+				'#f5e0e6ff': 'Vanilla Ice',
+				'#60006aff': 'Ripe Plum',
+				'#fbc4dbff': 'Cupid',
+				'#fef2ffff': 'White Pointer',
+				'#b39dd0ff': 'East Side',
+				'#8338d6ff': 'Purple Heart',
+				'#4d114dff': 'Loulou'
 			},
 			blendmodes: {
 				'normal': 'Normal',
@@ -502,16 +505,16 @@ Hooks.once('WhetstoneReady', () => {
 				name: 'OCEANBLUES.ColorThemeGreen',
 				presets: 'earthygreen',
 				values: {
-					'--OceanBlues-bg-color': '#769d6a80',
-					'--OceanBlues-bg-window-blendmode': 'color-dodge',
+					'--OceanBlues-bg-color': '#55744bd2',
+					'--OceanBlues-bg-window-blendmode': 'luminosity',
 					'--OceanBlues-bg-sheet-blendmode': 'color-burn',
-					'--OceanBlues-text-light-color': '#593d31ff',
-					'--OceanBlues-text-dark-color': '#293d21ff',
-					'--OceanBlues-text-highlight-color': '#e9eed2ff',
+					'--OceanBlues-text-light-color': '#ecf0bdff',
+					'--OceanBlues-text-dark-color': '#d5bb99ff',
+					'--OceanBlues-text-highlight-color': '#9ed286ff',
 					'--OceanBlues-text-selection-color': '#a26f35ff',
-					'--OceanBlues-fg-color': '#b7a077ff',
-					'--OceanBlues-highlight-color': '#4a3713ff',
-					'--OceanBlues-border-color': '#804000ff'
+					'--OceanBlues-fg-color': '#2f271aff',
+					'--OceanBlues-highlight-color': '#6b501dff',
+					'--OceanBlues-border-color': '#512800ff'
 				}
 			},
 			{
@@ -523,11 +526,11 @@ Hooks.once('WhetstoneReady', () => {
 					'--OceanBlues-bg-window-blendmode': 'darken',
 					'--OceanBlues-bg-sheet-blendmode': 'multiply',
 					'--OceanBlues-text-light-color': '#1caa29ff',
-					'--OceanBlues-text-dark-color': '#008000ff',
+					'--OceanBlues-text-dark-color': '#00b700ff',
 					'--OceanBlues-text-highlight-color': '#2dff2dff',
-					'--OceanBlues-text-selection-color': '#47ff47ff',
-					'--OceanBlues-fg-color': '#0f3d0180',
-					'--OceanBlues-highlight-color': '#00ca33ff',
+					'--OceanBlues-text-selection-color': '#1d2bcfff',
+					'--OceanBlues-fg-color': '#0f3d01ff',
+					'--OceanBlues-highlight-color': '#008020ff',
 					'--OceanBlues-border-color': '#62ff62ff'
 				}
 			},
@@ -536,16 +539,16 @@ Hooks.once('WhetstoneReady', () => {
 				name: 'OCEANBLUES.ColorThemePurple',
 				presets: 'lavender_fields',
 				values: {
-					'--OceanBlues-bg-color': '#b49dc880',
-					'--OceanBlues-bg-window-blendmode': 'lighten',
+					'--OceanBlues-bg-color': '#412e5280',
+					'--OceanBlues-bg-window-blendmode': 'luminosity',
 					'--OceanBlues-bg-sheet-blendmode': 'color-burn',
-					'--OceanBlues-text-light-color': '#81273cff',
-					'--OceanBlues-text-dark-color': '#740104ff',
-					'--OceanBlues-text-highlight-color': '#9b50abff',
-					'--OceanBlues-text-selection-color': '#fa3ffeff',
-					'--OceanBlues-fg-color': '#b492c0ff',
-					'--OceanBlues-highlight-color': '#4d114dff',
-					'--OceanBlues-border-color': '#8f009bff'
+					'--OceanBlues-text-light-color': '#f5e0e6ff',
+					'--OceanBlues-text-dark-color': '#60006aff',
+					'--OceanBlues-text-highlight-color': '#fbc4dbff',
+					'--OceanBlues-text-selection-color': '#fef2ffff',
+					'--OceanBlues-fg-color': '#b39dd0ff',
+					'--OceanBlues-highlight-color': '#8338d6ff',
+					'--OceanBlues-border-color': '#4d114dff'
 				}
 			}
 		],
