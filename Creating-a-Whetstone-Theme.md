@@ -137,14 +137,19 @@ variables: [{
 Using this control type will write the following variables:
 ```css
 --OceanBlues-bg-color /* the original color selected */
---OceanBlues-bg-color-quarter /* 25% transparent */
+--OceanBlues-bg-color-contrast /* either black or white, should be a contrasting color */
 --OceanBlues-bg-color-half /* 50% transparent */
+--OceanBlues-bg-color-darker /* -10% luminance */
+--OceanBlues-bg-color-lighter /* +10% luminance */
+```
+
+The following shades types were removed after V1.1.0
+```css
+--OceanBlues-bg-color-quarter /* 25% transparent */
 --OceanBlues-bg-color-threequarter /* 75% transparent */
 --OceanBlues-bg-color-shadow /* set to 25% luminance */
 --OceanBlues-bg-color-dark /* set to 25% luminance, 50% transparent */
 --OceanBlues-bg-color-light /* set to 100% saturation, 50% luminance */
---OceanBlues-bg-color-darker /* -10% luminance */
---OceanBlues-bg-color-lighter /* +10% luminance */
 ```
 
 ### 🥐 Presets: `presets`
