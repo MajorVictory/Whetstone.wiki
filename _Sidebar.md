@@ -19,7 +19,7 @@
   * [🍇 Variable type: color](https://github.com/MajorVictory/Whetstone/wiki/Creating-a-Whetstone-Theme#-variable-type-color)
   * [🍓 Variable type: shades](https://github.com/MajorVictory/Whetstone/wiki/Creating-a-Whetstone-Theme#-variable-type-shades)
 * [🥐 Presets](https://github.com/MajorVictory/Whetstone/wiki/Creating-a-Whetstone-Theme#-presets-presets)
-* [🍖 Color Themes](https://github.com/MajorVictory/Whetstone/wiki/Creating-a-Whetstone-Theme#-presets-presets)
+* [🍖 Color Themes](https://github.com/MajorVictory/Whetstone/wiki/Creating-a-Whetstone-Theme#-color-themes-colortheme-and-colorthemes)
 * [🍗 Dependency and Compatibility](https://github.com/MajorVictory/Whetstone/wiki/Creating-a-Whetstone-Theme#-dependency-and-compatibility)
 * [🎂 Dialog](https://github.com/MajorVictory/Whetstone/wiki/Creating-a-Whetstone-Theme#-dialog)
 
