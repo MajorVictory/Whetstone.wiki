@@ -110,15 +110,15 @@ You can specify CSS variables that can be configured by the user. The options he
 The simplest type of variable is a CSS color.
 ```js
 variables: [{
-	name: '--OceanBlues-bg-color',
-	title: 'OCEANBLUES.OceanBlues-bg-color', // localization entry
-	hint: 'OCEANBLUES.OceanBlues-bg-colorHint', // localization entry
-	default: '#3e5c86e6', type: 'color', presets: 'oceanblues'
+	name: '--OceanBlues-text-selection-color',
+	title: 'OCEANBLUES.OceanBlues-text-selection-color', // localization entry
+	hint: 'OCEANBLUES.OceanBlues-text-selection-colorHint', // localization entry
+	default: '#9eb4d3ff', type: 'color', presets: 'oceanblues'
 }, {
-	name: '--OceanBlues-text-light-color',
-	title: 'OCEANBLUES.OceanBlues-text-light-color',
-	hint: 'OCEANBLUES.OceanBlues-text-light-colorHint',
-	default: '#c6dceaff', type: 'color', presets: 'oceanblues'
+	name: '--OceanBlues-border-color',
+	title: 'OCEANBLUES.OceanBlues-border-color',
+	hint: 'OCEANBLUES.OceanBlues-border-colorHint',
+	default: '#293241ff', type: 'color', presets: 'oceanblues'
 }]
 ```
 produces:
@@ -131,7 +131,7 @@ variables: [{
 	name: '--OceanBlues-bg-color',
 	title: 'OCEANBLUES.OceanBlues-bg-color', // localization entry
 	hint: 'OCEANBLUES.OceanBlues-bg-colorHint', // localization entry
-	default: '#3d5a80ff', type: 'shades', presets: 'oceanblues'
+	default: '#3e5c86e6', type: 'shades', presets: 'oceanblues'
 }]
 ```
 Using this control type will write the following variables:
@@ -341,7 +341,7 @@ Hooks.once('WhetstoneReady', () => {
 				title: 'OCEANBLUES.OceanBlues-bg-color',
 				hint: 'OCEANBLUES.OceanBlues-bg-colorHint',
 				default: '#3e5c86e6',
-				type: 'color',
+				type: 'shades',
 				presets: 'oceanblues'
 			},
 			{
@@ -365,7 +365,7 @@ Hooks.once('WhetstoneReady', () => {
 				title: 'OCEANBLUES.OceanBlues-text-light-color',
 				hint: 'OCEANBLUES.OceanBlues-text-light-colorHint',
 				default: '#c6dceaff',
-				type: 'color',
+				type: 'shades',
 				presets: 'oceanblues'
 			},
 			{
@@ -373,7 +373,7 @@ Hooks.once('WhetstoneReady', () => {
 				title: 'OCEANBLUES.OceanBlues-text-dark-color',
 				hint: 'OCEANBLUES.OceanBlues-text-dark-colorHint',
 				default: '#8dbbdcff',
-				type: 'color',
+				type: 'shades',
 				presets: 'oceanblues'
 			},
 			{
@@ -381,7 +381,7 @@ Hooks.once('WhetstoneReady', () => {
 				title: 'OCEANBLUES.OceanBlues-text-highlight-color',
 				hint: 'OCEANBLUES.OceanBlues-text-highlight-colorHint',
 				default: '#72b9d5ff',
-				type: 'color',
+				type: 'shades',
 				presets: 'oceanblues'
 			},
 			{
@@ -397,7 +397,7 @@ Hooks.once('WhetstoneReady', () => {
 				title: 'OCEANBLUES.OceanBlues-fg-color',
 				hint: 'OCEANBLUES.OceanBlues-fg-colorHint',
 				default: '#0c5f76ff',
-				type: 'color',
+				type: 'shades',
 				presets: 'oceanblues'
 			},
 			{
@@ -405,7 +405,7 @@ Hooks.once('WhetstoneReady', () => {
 				title: 'OCEANBLUES.OceanBlues-highlight-color',
 				hint: 'OCEANBLUES.OceanBlues-highlight-colorHint',
 				default: '#ee6c4dff',
-				type: 'color',
+				type: 'shades',
 				presets: 'oceanblues'
 			},
 			{
