@@ -103,7 +103,7 @@ You can specify CSS variables that can be configured by the user. The options he
 
 * The `name` key *must* match exactly the name of the CSS variable to be overwritten.
 * [Optional] Use the `title` key to provide a UI display name.
-* You haves access to two new control types: `'color'` and `'shades'`
+* You haves access to three new control types: `'color'`, `'shades'`, and `'imaage'`
 * [Optional] Select type entries can use the `presets` key to specify the name of a list of key/value pairs. (defined in the `presets` key below)
 
 ### 🍇 Variable type: `'color'`
@@ -139,6 +139,7 @@ Using this control type will write the following variables:
 --OceanBlues-bg-color /* the original color selected */
 --OceanBlues-bg-color-contrast /* either black or white, should be a contrasting color */
 --OceanBlues-bg-color-half /* 50% transparent */
+--OceanBlues-bg-color-full /* no transparency - added in v1.1.2 */
 --OceanBlues-bg-color-darker /* -10% luminance */
 --OceanBlues-bg-color-lighter /* +10% luminance */
 ```
@@ -152,8 +153,25 @@ The following shades types were removed after V1.1.0
 --OceanBlues-bg-color-light /* set to 100% saturation, 50% luminance */
 ```
 
+### 🍒 Variable type: `'image'`
+This control type allows the user to select an image with the built-in filepicker
+
+```js
+variables: [{
+	name: '--OceanBlues-bg-image-window',
+	title: 'OCEANBLUES.OceanBlues-bg-image-window',
+	hint: 'OCEANBLUES.OceanBlues-bg-image-windowHint',
+	default: 'ui/denim075.png',
+	type: 'image'
+}]
+```
+
+**NOTE:** Currently it is not advisable to use an image url in a variable as is causes a network request for the image *every time* the element using it is redrawn. This means that things like dialogs and sheets with a background image set via a css var will request the image again for every single time the window is drawn in a new position causing visual flickering and possible hundreds of network requests.
+
+Version 1.1.2 of the OceanBlues theme shows an alternate method to write css to the document when needed but this will be stramlined in further releases.
+
 ### 🥐 Presets: `presets`
-Presets for the `'color'` and `'shades'` can be specified here. 
+Presets for the `'color'` and `'shades'` variable types can be specified here. 
 Presets can only be used on control types that use the `'choices'` key.
 Each key is the name of the preset and each value should be an object containing key/values pairs of values and names respectively.
 ```js
@@ -202,6 +220,21 @@ colorThemes: [{
 }]
 ```
 
+### 🍒 Variable Template: `'template'`
+The template entry can be used to format the value of the variable just before it is written to the page.
+
+```js
+variables: [{
+	name: '--OceanBlues-border-style',
+	title: 'OCEANBLUES.OceanBlues-border-style',
+	hint: 'OCEANBLUES.OceanBlues-border-styleHint',
+	default: 'solid',
+	type: String,
+	template: (settingData, variableName, newValue) => {
+		return `2px ${newValue} var(--OceanBlues-border-color)`;
+	}
+}]
+```
 
 ## 🍗 Dependency and Compatibility
 You can use the following keys to indicate to the user what types of systems your theme is designed for.

@@ -16,9 +16,8 @@ Hooks.once("WhetstoneReady", () => {
 }
 ```
 
-
 ## 💎 onThemeActivate
-This hook is called just before a theme is activated. You can return Boolean false to cancel.
+This hook is called just **before** a theme is activated. You can return Boolean false to cancel.
 
 ```js
 /**
@@ -30,8 +29,20 @@ Hooks.on('onThemeActivate', (themeData) => {
 });
 ```
 
+## 💍 onThemeActivated
+This hook is called just **after** a theme is activated.
+
+```js
+/**
+ * @param  {WhetstoneTheme} themeData          The theme being activated
+ */
+Hooks.on('onThemeActivated', (themeData) => {
+	//do stuff
+});
+```
+
 ## 💰 onThemeDeactivate
-This hook is called just before a theme is deactivated. You can return Boolean false to cancel.
+This hook is called just **before** a theme is deactivated. You can return Boolean false to cancel.
 
 **NOTE:** When a theme is activated, Whetstone first deactivates *all* themes for a fresh slate meaning this hook is called many times when themes change.
 
@@ -42,6 +53,18 @@ This hook is called just before a theme is deactivated. You can return Boolean f
  */
 Hooks.on('onThemeDeactivate', (themeData) => {
 	return true;
+});
+```
+
+## 🧻 onThemeDeactivated
+This hook is called just **after** a theme is deactivated.
+
+```js
+/**
+ * @param  {WhetstoneTheme} themeData          The theme being deactivated
+ */
+Hooks.on('onThemeDeactivated', (themeData) => {
+	//do stuff
 });
 ```
 
@@ -58,8 +81,8 @@ Hooks.on('updateOceanBlues', (settingData, newValue, currentValue) => {
 	// do things
 });
 
-// casing must match theme's id ('myTheme', 'CharliesChocolateFaCtOrY', etc..)
-Hooks.on('updatemytheme', (settingData, newValue, currentValue) => {
+// casing must match theme's id ('MyTheme', 'CharliesChocolateFaCtOrY', etc..)
+Hooks.on('updateCharliesChocolateFaCtOrY', (settingData, newValue, currentValue) => {
 	// do things
 });
 ```
