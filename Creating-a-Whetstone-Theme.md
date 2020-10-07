@@ -168,7 +168,7 @@ variables: [{
 
 **NOTE:** Currently it is not advisable to use an image url in a variable as is causes a network request for the image *every time* the element using it is redrawn. This means that things like dialogs and sheets with a background image set via a css var will request the image again for every single time the window is drawn in a new position causing visual flickering and possible hundreds of network requests.
 
-Version 1.1.2 of the OceanBlues theme shows an alternate method to write css to the document when needed but this will be stramlined in further releases.
+Version 1.1.2 of the OceanBlues theme shows an alternate method to write css to the document when needed but this will be streamlined in further releases.
 
 ### 🥐 Presets: `presets`
 Presets for the `'color'` and `'shades'` variable types can be specified here. 
