@@ -8,4 +8,5 @@ This page is updated manually. If you want to have your theme listed here, conta
 
 ## 🖋️ Modules with Support
 
-* [SoundBoard by Blitz](https://foundryvtt.com/packages/SoundBoard/)
+* [SoundBoard](https://foundryvtt.com/packages/SoundBoard/) by Blitz
+* [Compact DnDBeyond-like 5e Character Sheet](https://github.com/ElfFriend-DnD/foundryvtt-compactBeyond5eSheet) by Calego (ElfFriend)
